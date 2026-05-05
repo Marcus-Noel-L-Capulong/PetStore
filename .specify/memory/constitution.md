@@ -1,50 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Sync Impact Report
+<!--
+Version change: UNKNOWN -> 1.0.0
+Modified principles: (added) User-Centered Commerce; API-First Backend; Test-First CI; Safety & Compliance; Simplicity & Observability
+Added sections: Technology & Deployment Constraints; Development Workflow
+Removed sections: none
+Templates requiring updates: .specify/templates/plan-template.md (⚠ pending), .specify/templates/spec-template.md (⚠ pending), .specify/templates/tasks-template.md (⚠ pending), .specify/templates/checklist-template.md (⚠ pending)
+Follow-up TODOs: TODO(RATIFICATION_DATE): confirm official ratification date if different
+-->
+
+# PetStore Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. User-Centered Commerce (NON-NEGOTIABLE)
+All product and feature decisions MUST prioritize animal welfare, legal compliance, and user safety. User journeys are the primary unit of delivery: every story MUST be independently testable, minimally viable, and deliver value on its own.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. API-First Backend
+All server-side functionality MUST be exposed via well-defined HTTP/JSON APIs (Spring Boot controllers). API contracts MUST be documented, versioned, and covered by contract tests. Data persistence uses PostgreSQL with explicit migration scripts.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First & Continuous Integration
+Tests are required before implementation: unit tests, integration tests, and DB migration tests. CI pipelines MUST run tests, static analysis, and a lightweight integration suite (can run on Render or GitHub Actions) for every PR.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Safety, Compliance & Responsible Selling
+The project MUST enforce seller verification, age and regional restrictions, and humane-handling policies. The system MUST NOT facilitate illegal trade or unsafe shipping practices. Business rules addressing live-animal sale compliance are mandatory and enforced via checks and human review where required.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Simplicity, Observability & Cost-Conscious Design
+- Keep the architecture simple and cloud-cost-aware to run on Render's free-tier where possible.
+- Provide structured logging, health endpoints, and basic metrics (request counts, error rates). Use sensible defaults for retries, timeouts, and paginated APIs.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Technology & Deployment Constraints
+- Backend: Java Spring Boot (latest stable LTS) packaged as Docker images.
+- Database: PostgreSQL (use managed Render Postgres or Docker Compose for local dev).
+- Frontend: React with Tailwind CSS and Material UI (MUI) components.
+- Local dev and CI: Docker Compose for full-stack integration; use Flyway or Liquibase for DB migrations.
+- Deployment target: Render free-tier (web services + managed Postgres). Design must respect free-tier limits: small instance sizing, careful background jobs, and limited scheduled tasks.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+- Branching: feature branches for work (prefix `feat/`), PRs for merging to `main`.
+- Code review: at least one approving review, passing CI, and migration plan for schema changes.
+- Secrets: store in Render environment variables; never commit secrets to repo.
+- Migrations: All schema changes MUST be expressed as migration scripts and reviewed. Backwards-compatible migrations are required when possible; if breaking, document and version the API appropriately.
+- Local run: Provide `docker-compose.yml` to run backend, frontend, and a dev Postgres instance.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+- Amendments: Changes to this constitution MUST be proposed in a PR referencing the reason and migration steps. Minor wording/typo fixes are PATCH bumps; new principles or material scope changes are MINOR; breaking governance changes are MAJOR.
+- Versioning: Follow semantic versioning for constitution updates (MAJOR.MINOR.PATCH).
+- Compliance: Any feature enabling live-animal sales MUST include documented compliance checks and a human approval step before going live.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+**Version**: 1.0.0 | **Ratified**: 2026-05-05 | **Last Amended**: 2026-05-05
 <!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->

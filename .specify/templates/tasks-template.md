@@ -68,6 +68,9 @@ Examples of foundational tasks (adjust based on your project):
 - [ ] T007 Create base models/entities that all stories depend on
 - [ ] T008 Configure error handling and logging infrastructure
 - [ ] T009 Setup environment configuration management
+ - [ ] T009a [P] Add compliance and human-review workflow for any feature that enables live-animal sales (policy docs, verification steps, audit logging)
+ - [ ] T009b [P] Configure DB migration tool (Flyway or Liquibase) and add initial migration scripts
+ - [ ] T009c Provide `docker-compose.yml` for local dev (backend, frontend, Postgres) and a README for Render deployment constraints
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 

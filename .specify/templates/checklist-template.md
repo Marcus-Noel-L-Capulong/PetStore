@@ -26,6 +26,13 @@
 - [ ] CHK002 Second checklist item
 - [ ] CHK003 Third checklist item
 
+## Constitution & Compliance
+
+- [ ] CHK-CONST-001 Specification complies with `.specify/memory/constitution.md`
+- [ ] CHK-CONST-002 If feature involves live-animal sales, compliance steps and human-approval are defined
+- [ ] CHK-CONST-003 DB migrations included and reviewed (Flyway/Liquibase)
+- [ ] CHK-CONST-004 Deployment plan respects Render free-tier limits (instance sizing, background jobs)
+
 ## [Category 2]
 
 - [ ] CHK004 Another category item

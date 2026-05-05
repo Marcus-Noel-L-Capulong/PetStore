@@ -5,6 +5,8 @@
 **Status**: Draft  
 **Input**: User description: "$ARGUMENTS"
 
+**Constitution Reference**: All specifications MUST comply with the project constitution at `.specify/memory/constitution.md`. If the feature involves live-animal sales or handling, add a dedicated compliance section and a human-approval step under Acceptance Scenarios.
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--

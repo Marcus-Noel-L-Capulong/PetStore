@@ -33,6 +33,8 @@
 
 [Gates determined based on constitution file]
 
+Constitution reference: see `.specify/memory/constitution.md` for mandatory gates (animal-sale compliance, API versioning, migration rules, and Render free-tier constraints). Any plan that changes data model or enables live-animal sales MUST document compliance steps and include a human-approval checkpoint.
+
 ## Project Structure
 
 ### Documentation (this feature)
